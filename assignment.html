@@ -7,7 +7,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BAU Assignment Cover Page Generator | Bangladesh Agricultural University</title>
+<title>BAU Assignment &amp; Report Cover Page Generator | Bangladesh Agricultural University</title>
 <meta name="description" content="Free online BAU Assignment Cover Page Generator for Bangladesh Agricultural University (BAU) students. Batch & single cover page maker with auto ID lookup, course code detection, and teacher directory.">
 <meta name="keywords" content="BAU assignment cover page generator, Bangladesh Agricultural University cover page, BAU batch assignment cover, Mohammad Asif BAU">
 <meta name="author" content="Mohammad Asif">
@@ -61,7 +61,9 @@
 body {
   margin: 0; padding: 16px; background: #e9ecef; color: #222;
   font-family: Georgia, "Times New Roman", serif;
+  user-select: none; -webkit-user-select: none;
 }
+input, textarea, select { user-select: text; -webkit-user-select: text; }
 h1, h2, h3, label, button, .subtitle, .code-hint, .autocomplete-list, .teacher-sync-badge, .student-badge, .api-status-bar, .tool-drawer, .top-nav-bar, .opt-check-label, .assign-card-title {
   font-family: Arial, sans-serif;
 }
@@ -186,11 +188,38 @@ h1 { margin: 0 0 6px 0; color: #176b42; font-size: 24px; text-align: center; }
 .opt-field-box input:disabled {
   background: #e9ecef; color: #888; cursor: not-allowed;
 }
+.heading-preset-row {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;
+}
+.btn-preset-chip {
+  background: #eef2ff; color: #1e40af; border: 1px solid #c7d2fe;
+  padding: 3px 8px; border-radius: 4px; font-size: 11.5px; font-weight: bold;
+  cursor: pointer;
+}
+.btn-preset-chip:hover { background: #dbeafe; }
 
 @media (max-width: 640px) {
-  .form-grid { grid-template-columns: 1fr; }
+  body { padding: 10px; }
+  h1 { font-size: 20px; }
+  .subtitle { font-size: 13px; }
+  .top-nav-bar { flex-direction: column; gap: 6px; padding: 6px; margin-bottom: 12px; }
+  .nav-tab { padding: 9px 12px; font-size: 13.5px; }
+  .editor { padding: 14px; border-radius: 8px; }
+  .section-header-row h2 { font-size: 15.5px; }
+  .assignment-card { padding: 11px; }
+  .form-grid { grid-template-columns: 1fr; gap: 10px; }
   .full-width { grid-column: span 1; }
-  .top-nav-bar { flex-direction: column; }
+  .loop-grid { grid-template-columns: 1fr; }
+  .student-row { flex-wrap: wrap; gap: 6px; padding: 8px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px; }
+  .student-row input { flex: 1 1 110px; font-size: 13.5px; padding: 8px 9px; }
+  .student-badge { flex: 1 1 100%; order: 4; font-size: 12px; padding: 7px 9px; background: #fff; }
+  .btn-fetch-row, .btn-remove { padding: 8px 10px; font-size: 12.5px; }
+  .student-bottom-controls { flex-direction: column; align-items: stretch; gap: 8px; }
+  .btn-group-left { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .btn-group-left button { padding: 8px 6px; font-size: 12px; text-align: center; }
+  .checkbox-group { justify-content: flex-start; }
+  .page-count-banner { padding: 9px 12px; font-size: 12.5px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  #previewContainer { gap: 14px; }
 }
 
 label { display: block; font-size: 13px; font-weight: bold; color: #333; position: relative; }
@@ -232,6 +261,23 @@ input[type="text"], input[type="number"], input[type="date"], select, textarea {
 .student-badge.ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
 .student-badge.err { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
 .student-badge.loading { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.batch-override-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 8px 12px; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;
+}
+.batch-override-bar label {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px;
+  color: #334155; cursor: pointer; margin: 0;
+}
+.batch-override-bar input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: #176b42; }
+.page-count-banner {
+  max-width: 860px; margin: 0 auto 14px; background: #fff;
+  border: 1.5px solid #bbf7d0; border-radius: 8px; padding: 10px 16px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: Arial, sans-serif; font-size: 13.5px; color: #166534; font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
 
 .btn-fetch-row {
   background: #176b42; color: white; border: 0; padding: 9px 12px;
@@ -430,16 +476,55 @@ input[type="text"], input[type="number"], input[type="date"], select, textarea {
 
 @page { size: A4 portrait; margin: 0; }
 @media print {
-  body { margin: 0; padding: 0; background: white; }
-  .editor, h1, .subtitle, .top-nav-bar { display: none !important; }
-  #previewContainer { gap: 0 !important; display: block !important; }
-  .page-scale-wrapper { height: auto !important; display: block !important; overflow: visible !important; }
-  .a4-page {
-    width: 210mm !important; height: 297mm !important; padding: 10mm !important;
-    box-shadow: none !important; border: none !important; transform: none !important;
-    page-break-after: always !important; break-after: page !important;
+  html, body {
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
   }
-  .cover-frame { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .editor, h1, .subtitle, .top-nav-bar, .page-count-banner { display: none !important; }
+  #previewContainer {
+    gap: 0 !important;
+    display: block !important;
+    width: 210mm !important;
+    overflow: visible !important;
+  }
+  .page-scale-wrapper {
+    width: 210mm !important;
+    height: 296.5mm !important;
+    display: block !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .page-scale-wrapper:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .a4-page {
+    width: 210mm !important;
+    height: 296.5mm !important;
+    max-height: 296.5mm !important;
+    padding: 9mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .cover-frame {
+    padding: 11mm 12mm 10mm 12mm !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .logo-section { margin: 3mm 0 !important; }
+  .logo-section img { width: 115px !important; height: 115px !important; }
+  .sub-date { margin-bottom: 7mm !important; }
 }
 </style>
 </head>
@@ -450,19 +535,19 @@ input[type="text"], input[type="number"], input[type="date"], select, textarea {
   <a href="assignment.html" class="nav-tab active">📄 Assignment Cover Generator</a>
 </nav>
 
-<h1>BAU Assignment Cover Page Generator</h1>
-<div class="subtitle">Generate single or batch A4 assignment cover pages with automatic Student ID, Course &amp; Teacher lookup.</div>
+<h1>BAU Assignment &amp; Report Cover Page Generator</h1>
+<div class="subtitle">Generate single or batch A4 Assignment &amp; Report cover pages with editable heading, automatic Student ID, Course &amp; Teacher lookup.</div>
 
 <section class="editor">
   <div class="section-header-row first-sec">
-    <h2>1. Assignment &amp; Course Details</h2>
+    <h2>1. Assignment / Report &amp; Course Details</h2>
   </div>
 
   <datalist id="bauCourseList"></datalist>
   <div id="assignmentsContainer"></div>
 
   <div class="add-assign-wrap">
-    <button type="button" class="btn-add-assign" onclick="addNewAssignment()">+ Add New Assignment</button>
+    <button type="button" class="btn-add-assign" onclick="addNewAssignment()">+ Add New Assignment / Report</button>
   </div>
 
   <div class="form-grid">
@@ -522,8 +607,10 @@ input[type="text"], input[type="number"], input[type="date"], select, textarea {
     </div>
   </div>
 
+
+
   <div class="form-grid">
-    <label>Session <span class="code-hint" id="sessionHint">(Auto-updated from ID)</span>
+    <label>Fallback / Manual Session <span class="code-hint" id="sessionHint">(Used if ID lacks session)</span>
       <input type="text" id="stSession" value="2025-2026">
     </label>
     <label>Level &amp; Semester
@@ -532,7 +619,7 @@ input[type="text"], input[type="number"], input[type="date"], select, textarea {
     <label>Group &amp; Section
       <input type="text" id="stGroupSec" value="Group: VI, Section: B">
     </label>
-    <label>Faculty / Institute
+    <label>Fallback / Manual Faculty <span class="code-hint" id="facultyHint">(Used if ID lacks faculty)</span>
       <input type="text" id="stFaculty" value="Faculty of Agriculture">
     </label>
   </div>
@@ -582,6 +669,10 @@ input[type="text"], input[type="number"], input[type="date"], select, textarea {
   <button type="button" class="btn-print" onclick="printAssignmentPDF()">Print / Save as PDF</button>
 </section>
 
+<div class="page-count-banner" id="pageCountBanner">
+  <span id="pageCountText">Total Cover Pages: 1 (1 Student × 1 Assignment)</span>
+  <span style="font-size:12px; color:#555; font-weight:normal;">Tip: Use "+ Add New Assignment" above for multiple covers of the same ID</span>
+</div>
 <div id="previewContainer"></div>
 
 <script src="bau-data.js"></script>
@@ -598,11 +689,16 @@ let ASSIGNMENTS = [
   {
     showAssignNo: false,
     assignNo: "Assignment No. 01",
+    headingLabel: "Assignment On",
     topic: "Role of Organic Matter in Soil Fertility and Sustainable Crop Production",
+    showCourseCode: true,
     courseCode: "SS 1101",
+    showCourseTitle: true,
     courseTitle: "Introductory Soil Science",
     showAssignDate: false,
+    assignDateLabel: "Date of Assignment",
     assignDate: todayIso,
+    showSubDate: true,
     subDate: todayIso,
     hintText: "Auto-updates Title, Dept. & Level-Semester (e.g. 1201 → L-1, S-2)",
     hintColor: "#285c9d"
@@ -618,8 +714,7 @@ let isBulkFetching = false;
 let autoFetchEnabled = true;
 let hasSecondTeacher = false;
 let levelManuallyEdited = false;
-let sessionManuallyEdited = false;
-let facultyManuallyEdited = false;
+let forceGlobalMeta = true;
 
 const badge = document.getElementById("teacherSyncBadge");
 if (DATA.syncLiveTeachers) {
@@ -661,50 +756,104 @@ function escapeHtml(str) {
   }[ch]));
 }
 
-/* Multi-Assignment Management */
+/* Multi-Assignment / Report Management */
+window.applyCoverTypePreset = function(idx, type) {
+  const asg = ASSIGNMENTS[idx];
+  if (!asg) return;
+  const numStr = String(idx + 1).padStart(2, "0");
+  if (type === "report") {
+    asg.headingLabel = "Report On";
+    asg.assignDateLabel = "Date of Report";
+    if (/^Assignment No\./i.test(asg.assignNo)) asg.assignNo = `Report No. ${numStr}`;
+  } else if (type === "lab_report") {
+    asg.headingLabel = "Lab Report On";
+    asg.assignDateLabel = "Date of Experiment";
+    if (/^(Assignment|Report) No\./i.test(asg.assignNo)) asg.assignNo = `Lab Report No. ${numStr}`;
+  } else if (type === "field_report") {
+    asg.headingLabel = "Field Report On";
+    asg.assignDateLabel = "Date of Field Visit";
+    if (/^(Assignment|Report|Lab Report) No\./i.test(asg.assignNo)) asg.assignNo = `Field Report No. ${numStr}`;
+  } else {
+    asg.headingLabel = "Assignment On";
+    asg.assignDateLabel = "Date of Assignment";
+    if (/^(Report|Lab Report|Field Report) No\./i.test(asg.assignNo)) asg.assignNo = `Assignment No. ${numStr}`;
+  }
+  renderAssignmentCards();
+  updatePreview();
+};
+
 function renderAssignmentCards() {
   const container = document.getElementById("assignmentsContainer");
   let html = "";
   ASSIGNMENTS.forEach((asg, idx) => {
+    const isReportLike = /report/i.test(asg.headingLabel || "");
+    const cardLabel = isReportLike ? `Report #${idx + 1}` : `Assignment #${idx + 1}`;
     html += `
       <div class="assignment-card">
         <div class="assign-card-header">
-          <span class="assign-card-title">Assignment #${idx + 1}</span>
+          <span class="assign-card-title">${cardLabel}</span>
           ${ASSIGNMENTS.length > 1 ? `<button type="button" class="btn-remove-assign" onclick="removeAssignment(${idx})">✕ Remove</button>` : ""}
         </div>
         <div class="form-grid">
-          <div class="opt-field-box full-width">
+          <div class="opt-field-box">
             <label class="opt-check-label">
               <input type="checkbox" ${asg.showAssignNo ? "checked" : ""} onchange="toggleAssignOptional(${idx}, 'showAssignNo', this.checked)">
-              <span>Include Assignment No. (Above "Assignment On")</span>
+              <span>Include Assignment / Report No. (Top)</span>
             </label>
-            <input type="text" value="${escapeHtml(asg.assignNo)}" placeholder="e.g. Assignment No. 01" ${asg.showAssignNo ? "" : "disabled"} oninput="updateAssignField(${idx}, 'assignNo', this.value)">
+            <input type="text" value="${escapeHtml(asg.assignNo)}" placeholder="e.g. Assignment No. 01 / Report No. 01" ${asg.showAssignNo ? "" : "disabled"} oninput="updateAssignField(${idx}, 'assignNo', this.value)">
           </div>
 
-          <label class="full-width">Assignment Topic
-            <input type="text" value="${escapeHtml(asg.topic)}" placeholder="Enter assignment topic..." oninput="updateAssignField(${idx}, 'topic', this.value)">
-          </label>
+          <div class="opt-field-box">
+            <label style="color:#176b42;">Cover Heading (Editable)
+              <input type="text" value="${escapeHtml(asg.headingLabel)}" placeholder="e.g. Assignment On / Report On" oninput="updateAssignField(${idx}, 'headingLabel', this.value)">
+            </label>
+            <div class="heading-preset-row">
+              <button type="button" class="btn-preset-chip" onclick="applyCoverTypePreset(${idx}, 'assignment')">Assignment On</button>
+              <button type="button" class="btn-preset-chip" onclick="applyCoverTypePreset(${idx}, 'report')">Report On</button>
+              <button type="button" class="btn-preset-chip" onclick="applyCoverTypePreset(${idx}, 'lab_report')">Lab Report On</button>
+              <button type="button" class="btn-preset-chip" onclick="applyCoverTypePreset(${idx}, 'field_report')">Field Report On</button>
+            </div>
+          </div>
 
-          <label>Course Code
-            <input type="text" class="course-code-input" list="bauCourseList" value="${escapeHtml(asg.courseCode)}" placeholder="e.g. SS 1201, AGRON 2101" oninput="handleAssignmentCourseInput(${idx}, this.value, false, this)">
-            <div class="code-hint" id="courseHint_${idx}" style="color:${asg.hintColor}">${escapeHtml(asg.hintText)}</div>
-          </label>
-
-          <label>Course Title
-            <input type="text" id="courseTitle_${idx}" value="${escapeHtml(asg.courseTitle)}" oninput="updateAssignField(${idx}, 'courseTitle', this.value)">
+          <label class="full-width">Topic / Title of Assignment or Report
+            <input type="text" value="${escapeHtml(asg.topic)}" placeholder="Enter assignment or report topic..." oninput="updateAssignField(${idx}, 'topic', this.value)">
           </label>
 
           <div class="opt-field-box">
             <label class="opt-check-label">
-              <input type="checkbox" ${asg.showAssignDate ? "checked" : ""} onchange="toggleAssignOptional(${idx}, 'showAssignDate', this.checked)">
-              <span>Include Date of Assignment</span>
+              <input type="checkbox" ${asg.showCourseCode !== false ? "checked" : ""} onchange="toggleAssignOptional(${idx}, 'showCourseCode', this.checked)">
+              <span>Include Course Code</span>
             </label>
-            <input type="date" value="${escapeHtml(asg.assignDate)}" ${asg.showAssignDate ? "" : "disabled"} oninput="updateAssignField(${idx}, 'assignDate', this.value)">
+            <input type="text" class="course-code-input" list="bauCourseList" value="${escapeHtml(asg.courseCode)}" placeholder="e.g. SS 1201, AGRON 2101" ${asg.showCourseCode !== false ? "" : "disabled"} oninput="handleAssignmentCourseInput(${idx}, this.value, false, this)">
+            <div class="code-hint" id="courseHint_${idx}" style="color:${asg.hintColor}">${escapeHtml(asg.hintText)}</div>
           </div>
 
-          <label>Date of Submission
-            <input type="date" value="${escapeHtml(asg.subDate)}" oninput="updateAssignField(${idx}, 'subDate', this.value)">
-          </label>
+          <div class="opt-field-box">
+            <label class="opt-check-label">
+              <input type="checkbox" ${asg.showCourseTitle !== false ? "checked" : ""} onchange="toggleAssignOptional(${idx}, 'showCourseTitle', this.checked)">
+              <span>Include Course Title</span>
+            </label>
+            <input type="text" id="courseTitle_${idx}" value="${escapeHtml(asg.courseTitle)}" placeholder="Enter course title..." ${asg.showCourseTitle !== false ? "" : "disabled"} oninput="updateAssignField(${idx}, 'courseTitle', this.value)">
+          </div>
+
+          <div class="opt-field-box">
+            <label class="opt-check-label">
+              <input type="checkbox" ${asg.showAssignDate ? "checked" : ""} onchange="toggleAssignOptional(${idx}, 'showAssignDate', this.checked)">
+              <span>Include ${escapeHtml(asg.assignDateLabel || "Date of Assignment")}</span>
+            </label>
+            <div style="display:flex; gap:6px; margin-top:7px;">
+              <input type="text" style="margin-top:0; flex:1.1;" value="${escapeHtml(asg.assignDateLabel || "Date of Assignment")}" placeholder="Date Label (e.g. Date of Report)" ${asg.showAssignDate ? "" : "disabled"} oninput="updateAssignField(${idx}, 'assignDateLabel', this.value)">
+              <input type="date" style="margin-top:0; flex:1;" value="${escapeHtml(asg.assignDate)}" ${asg.showAssignDate ? "" : "disabled"} oninput="updateAssignField(${idx}, 'assignDate', this.value)">
+            </div>
+          </div>
+
+          <div class="opt-field-box">
+            <label class="opt-check-label">
+              <input type="checkbox" ${asg.showSubDate !== false ? "checked" : ""} onchange="toggleAssignOptional(${idx}, 'showSubDate', this.checked)">
+              <span>Include Date of Submission</span>
+            </label>
+            <input type="date" value="${escapeHtml(asg.subDate)}" ${asg.showSubDate !== false ? "" : "disabled"} oninput="updateAssignField(${idx}, 'subDate', this.value)">
+          </div>
         </div>
       </div>`;
   });
@@ -714,13 +863,18 @@ function renderAssignmentCards() {
 window.addNewAssignment = function() {
   const last = ASSIGNMENTS[ASSIGNMENTS.length - 1];
   const nextNum = String(ASSIGNMENTS.length + 1).padStart(2, "0");
+  const isReport = last && /report/i.test(last.headingLabel || "");
   ASSIGNMENTS.push({
     showAssignNo: last ? last.showAssignNo : false,
-    assignNo: `Assignment No. ${nextNum}`,
+    assignNo: isReport ? `Report No. ${nextNum}` : `Assignment No. ${nextNum}`,
+    headingLabel: last ? last.headingLabel : "Assignment On",
     topic: "",
+    showCourseCode: last ? (last.showCourseCode !== false) : true,
     courseCode: last ? last.courseCode : "SS 1101",
+    showCourseTitle: last ? (last.showCourseTitle !== false) : true,
     courseTitle: last ? last.courseTitle : "Introductory Soil Science",
     showAssignDate: last ? last.showAssignDate : false,
+    assignDateLabel: last ? last.assignDateLabel : "Date of Assignment",
     assignDate: last ? last.assignDate : todayIso,
     subDate: last ? last.subDate : todayIso,
     hintText: "Auto-updates Title, Dept. & Level-Semester (e.g. 1201 → L-1, S-2)",
@@ -844,17 +998,46 @@ function parseBauIdMeta(cleanId) {
   return result;
 }
 
-function applyIdMetaToForm(cleanId) {
-  const meta = parseBauIdMeta(cleanId);
-  if (!sessionManuallyEdited && meta.session) {
-    document.getElementById("stSession").value = meta.session;
-    const hint = document.getElementById("sessionHint");
-    if (hint) hint.textContent = "(Auto-updated from ID)";
-  }
-  if (!facultyManuallyEdited && meta.faculty) {
-    document.getElementById("stFaculty").value = meta.faculty;
-  }
+function getShortFacultyName(fac) {
+  if (!fac) return "";
+  return fac.replace(/^Faculty of\s+/i, "").replace(/^Institute of\s+/i, "Inst. ");
 }
+
+function resolveStudentMeta(cleanId) {
+  const fallbackSession = document.getElementById("stSession").value;
+  const fallbackFaculty = document.getElementById("stFaculty").value;
+  if (forceGlobalMeta) {
+    return { session: fallbackSession, faculty: fallbackFaculty, isPerId: false };
+  }
+  const parsed = parseBauIdMeta(cleanId);
+  return {
+    session: parsed.session || fallbackSession,
+    faculty: parsed.faculty || fallbackFaculty,
+    isPerId: Boolean(parsed.session || parsed.faculty)
+  };
+}
+
+function syncFallbackFieldsFromFirstId() {
+  if (forceGlobalMeta) return;
+  const firstValid = STUDENTS.find(s => /^\d{2,}/.test((s.id || "").trim()));
+  if (!firstValid) return;
+  const meta = parseBauIdMeta(firstValid.id.trim());
+  if (meta.session) document.getElementById("stSession").value = meta.session;
+  if (meta.faculty) document.getElementById("stFaculty").value = meta.faculty;
+}
+
+window.toggleForceGlobalMeta = function(checked) {
+  forceGlobalMeta = !!checked;
+  const hint = document.getElementById("metaModeHint");
+  if (hint) {
+    hint.textContent = forceGlobalMeta
+      ? "Mode: Manual Override (All students use fields below)"
+      : "Mode: Per-ID Auto Session & Faculty";
+    hint.style.color = forceGlobalMeta ? "#b45309" : "#166534";
+  }
+  renderStudentInputs();
+  updatePreview();
+};
 
 /* Multi-Student Management */
 function setApiStatus(msg, color, showStop) {
@@ -887,6 +1070,7 @@ function updateRowBadge(index) {
   badgeEl.textContent = b.text;
   badgeEl.title = b.text;
 }
+
 
 function renderStudentInputs() {
   const container = document.getElementById("studentInputs");
@@ -954,8 +1138,6 @@ window.removeStudentRow = function(idx) {
 window.removeAllStudents = function() {
   abortFlag = true;
   isBulkFetching = false;
-  sessionManuallyEdited = false;
-  facultyManuallyEdited = false;
   Object.keys(DEBOUNCE_TIMERS).forEach(k => clearTimeout(DEBOUNCE_TIMERS[k]));
   STUDENTS = [{ id: "", name: "", reg: "", status: "" }];
   setApiStatus(autoFetchEnabled ? "" : "Manual Mode: Enter ID, Name & Reg. No. manually.", "#6c757d", false);
@@ -1063,8 +1245,7 @@ window.fetchAllStudents = async function() {
   isBulkFetching = true;
   abortFlag = false;
 
-  const firstValid = STUDENTS.find(s => /^\d{2,}/.test((s.id || "").trim()));
-  if (firstValid) applyIdMetaToForm(firstValid.id.trim());
+  syncFallbackFieldsFromFirstId();
 
   const total = STUDENTS.length;
   let processed = 0;
@@ -1116,7 +1297,7 @@ window.updateStudentId = function(idx, val) {
   STUDENTS[idx].id = val;
 
   if (idx === 0 && /^\d{2,}/.test(clean)) {
-    applyIdMetaToForm(clean);
+    syncFallbackFieldsFromFirstId();
   }
 
   if (!autoFetchEnabled) {
@@ -1190,8 +1371,6 @@ window.processBulkPaste = async function(replace) {
   });
 
   if (replace || (STUDENTS.length === 1 && !STUDENTS[0].id.trim())) {
-    sessionManuallyEdited = false;
-    facultyManuallyEdited = false;
     STUDENTS = parsed;
   } else {
     STUDENTS = STUDENTS.concat(parsed);
@@ -1201,8 +1380,7 @@ window.processBulkPaste = async function(replace) {
   document.getElementById("chkBulk").checked = false;
   document.getElementById("bulkPasteBox").classList.remove("open");
 
-  const firstValid = STUDENTS.find(s => /^\d{2,}/.test((s.id || "").trim()));
-  if (firstValid) applyIdMetaToForm(firstValid.id.trim());
+  syncFallbackFieldsFromFirstId();
 
   renderStudentInputs();
   updatePreview();
@@ -1235,8 +1413,6 @@ window.processLoopGenerator = async function(replace) {
   }
 
   if (replace || (STUDENTS.length === 1 && !STUDENTS[0].id.trim())) {
-    sessionManuallyEdited = false;
-    facultyManuallyEdited = false;
     STUDENTS = generated;
   } else {
     STUDENTS = STUDENTS.concat(generated);
@@ -1245,8 +1421,7 @@ window.processLoopGenerator = async function(replace) {
   document.getElementById("chkLoop").checked = false;
   document.getElementById("loopGenBox").classList.remove("open");
 
-  const firstValid = STUDENTS.find(s => /^\d{2,}/.test((s.id || "").trim()));
-  if (firstValid) applyIdMetaToForm(firstValid.id.trim());
+  syncFallbackFieldsFromFirstId();
 
   renderStudentInputs();
   updatePreview();
@@ -1360,22 +1535,28 @@ function updatePreview() {
   const teachersClass = isDual ? "sub-details dual-teachers" : "sub-details single-teacher";
 
   let pagesHtml = "";
+  let totalPages = 0;
   STUDENTS.forEach(st => {
     const cleanId = (st.id || "").trim();
-    const idMeta = parseBauIdMeta(cleanId);
-    const stSession = sessionManuallyEdited ? defaultSessionVal : (idMeta.session || defaultSessionVal);
-    const stFaculty = facultyManuallyEdited ? defaultFacultyVal : (idMeta.faculty || defaultFacultyVal);
+    const resolvedMeta = resolveStudentMeta(cleanId);
+    const stSession = resolvedMeta.session;
+    const stFaculty = resolvedMeta.faculty;
 
     ASSIGNMENTS.forEach(asg => {
+      totalPages++;
       const assignNoHtml = (asg.showAssignNo && asg.assignNo.trim())
         ? `<div class="assignment-no-text" style="color:${borderColor};">${escapeHtml(asg.assignNo.trim())}</div>`
         : "";
 
+      const cleanDateLabel = (asg.assignDateLabel || "Date of Assignment").trim().replace(/:+$/, "");
       const assignDateHtml = asg.showAssignDate
-        ? `<div class="assign-date">Date of Assignment: ${escapeHtml(formatPrettyDate(asg.assignDate))}</div>`
+        ? `<div class="assign-date">${escapeHtml(cleanDateLabel)}: ${escapeHtml(formatPrettyDate(asg.assignDate))}</div>`
         : "";
 
-      const subDateFormatted = formatPrettyDate(asg.subDate);
+      const subDateHtml = (asg.showSubDate !== false)
+        ? `<div class="sub-date">Date of Submission: ${escapeHtml(formatPrettyDate(asg.subDate))}</div>`
+        : `<div class="sub-date" style="margin-bottom:6mm;"></div>`;
+      const headingText = (asg.headingLabel || "Assignment On").trim() || "Assignment On";
 
       pagesHtml += `
         <div class="page-scale-wrapper">
@@ -1383,17 +1564,17 @@ function updatePreview() {
             <div class="cover-frame" style="border-color:${borderColor}; outline-color:${borderColor};">
               <div class="top-section">
                 ${assignNoHtml}
-                <div class="assignment-label">Assignment On</div>
+                <div class="assignment-label">${escapeHtml(headingText)}</div>
                 <div class="topic-text">${escapeHtml(asg.topic)}</div>
               </div>
 
               <div class="logo-section">
-                <img src="bau-logo.png" alt="BAU Logo">
+                <img src="bau-logo.png" alt="BAU Logo" onerror="this.style.display='none'">
               </div>
 
               <div class="course-section">
-                <div class="course-code">Course Code: ${escapeHtml((asg.courseCode || "").toUpperCase())}</div>
-                <div class="course-title">Course Title: ${escapeHtml(asg.courseTitle)}</div>
+                ${asg.showCourseCode !== false ? `<div class="course-code">Course Code: ${escapeHtml((asg.courseCode || "").toUpperCase())}</div>` : ""}
+                ${asg.showCourseTitle !== false ? `<div class="course-title">Course Title: ${escapeHtml(asg.courseTitle)}</div>` : ""}
               </div>
 
               <div class="submission-grid">
@@ -1422,7 +1603,7 @@ function updatePreview() {
 
               <div class="bottom-section">
                 ${assignDateHtml}
-                <div class="sub-date">Date of Submission: ${escapeHtml(subDateFormatted)}</div>
+                ${subDateHtml}
                 <div class="univ-name">Bangladesh Agricultural University</div>
                 <div class="univ-sub">Mymensingh-2202</div>
               </div>
@@ -1433,6 +1614,10 @@ function updatePreview() {
   });
 
   container.innerHTML = pagesHtml;
+  const countEl = document.getElementById("pageCountText");
+  if (countEl) {
+    countEl.textContent = `Total Cover Pages: ${totalPages} (${STUDENTS.length} Student${STUDENTS.length > 1 ? "s" : ""} × ${ASSIGNMENTS.length} Assignment${ASSIGNMENTS.length > 1 ? "s" : ""})`;
+  }
   scalePreview();
 }
 
@@ -1456,31 +1641,44 @@ function scalePreview() {
 }
 
 window.printAssignmentPDF = function() {
-  const firstId = STUDENTS.length > 0 ? (STUDENTS[0].id || "").trim() : "";
+  const firstSt = STUDENTS.length > 0 ? STUDENTS[0] : { id: "", name: "" };
+  const firstName = (firstSt.name || "").trim().replace(/[\\/:*?"<>|]+/g, "");
+  const firstId = (firstSt.id || "").trim();
   const firstAsg = ASSIGNMENTS.length > 0 ? ASSIGNMENTS[0] : { courseCode: "", courseTitle: "" };
   const cCode = (firstAsg.courseCode || "").trim().toUpperCase();
   const cTitle = (firstAsg.courseTitle || "").trim();
   const prevTitle = document.title;
 
   const titleParts = [];
-  if (firstId) titleParts.push(STUDENTS.length > 1 ? `${firstId}_Batch(${STUDENTS.length})` : firstId);
-  if (cCode) titleParts.push(cCode);
-  else if (cTitle) titleParts.push(cTitle);
-  titleParts.push(ASSIGNMENTS.length > 1 ? `Assignments(${ASSIGNMENTS.length})` : "Assignment Cover");
+  if (firstName) {
+    titleParts.push(STUDENTS.length > 1 ? `${firstName}_Batch(${STUDENTS.length})` : firstName);
+  } else if (firstId) {
+    titleParts.push(STUDENTS.length > 1 ? `${firstId}_Batch(${STUDENTS.length})` : firstId);
+  }
+  if (firstName && firstId && STUDENTS.length === 1) titleParts.push(firstId);
+  if (cCode && firstAsg.showCourseCode !== false) titleParts.push(cCode);
+  else if (cTitle && firstAsg.showCourseTitle !== false) titleParts.push(cTitle);
+  const isRep = /report/i.test(firstAsg.headingLabel || "");
+  const docWord = isRep ? "Report" : "Assignment";
+  titleParts.push(ASSIGNMENTS.length > 1 ? `${docWord}s(${ASSIGNMENTS.length})` : `${docWord} Cover`);
 
   document.title = titleParts.join(" - ");
+  const restoreTitle = () => {
+    document.title = prevTitle;
+    window.removeEventListener("afterprint", restoreTitle);
+  };
+  window.addEventListener("afterprint", restoreTitle);
   window.print();
-  setTimeout(() => { document.title = prevTitle; }, 500);
+  setTimeout(restoreTitle, 1200);
 };
 
 document.getElementById("stLevel").addEventListener("input", () => { levelManuallyEdited = true; updatePreview(); });
 document.getElementById("stSession").addEventListener("input", () => {
-  sessionManuallyEdited = true;
-  const hint = document.getElementById("sessionHint");
-  if (hint) hint.textContent = "(Manual)";
   updatePreview();
 });
-document.getElementById("stFaculty").addEventListener("input", () => { facultyManuallyEdited = true; updatePreview(); });
+document.getElementById("stFaculty").addEventListener("input", () => {
+  updatePreview();
+});
 window.addEventListener("resize", scalePreview);
 
 ["stGroupSec", "tName", "tDesig", "tDept", "tFaculty", "t2Name", "t2Desig", "t2Dept", "t2Faculty"].forEach(id => {

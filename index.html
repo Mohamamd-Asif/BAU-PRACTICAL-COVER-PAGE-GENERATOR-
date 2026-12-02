@@ -169,7 +169,7 @@ input[type="text"], input[type="number"], select, textarea {
 .tuner-section.open { display: block; }
 .tuner-section h3 { font-size: 16px; margin: 0 0 6px 0; color: #176b42; }
 .tuner-note { font-size: 12.5px; color: #555; margin: 0 0 14px 0; line-height: 1.4; }
-.tuner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tuner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .tuner-box {
   background: white; padding: 12px; border-radius: 6px;
   border: 1px solid #ddd; display: flex; flex-direction: column;
@@ -230,6 +230,34 @@ input[type="text"], input[type="number"], select, textarea {
 .student-badge.ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
 .student-badge.err { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
 .student-badge.loading { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.course-card {
+  background: #fdfdfd; border: 1.5px solid #d1e7dd;
+  border-radius: 8px; padding: 13px; margin-bottom: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+.course-card-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px dashed #cbd5e1;
+}
+.course-card-title { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; color: #176b42; }
+.btn-remove-course {
+  background: #dc3545; color: #fff; border: none; padding: 3px 9px;
+  border-radius: 4px; font-size: 11.5px; font-weight: bold; cursor: pointer;
+}
+.btn-remove-course:hover { background: #b02a37; }
+.btn-add-course {
+  background: #176b42; color: #fff; border: none; padding: 8px 14px;
+  border-radius: 5px; font-size: 13px; font-weight: bold; cursor: pointer;
+  margin-bottom: 14px; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-add-course:hover { background: #125634; }
+.page-count-banner {
+  max-width: 860px; margin: 0 auto 14px; background: #fff;
+  border: 1.5px solid #bbf7d0; border-radius: 8px; padding: 10px 16px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-family: Arial, sans-serif; font-size: 13.5px; color: #166534; font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
 
 .btn-fetch-row {
   background: #176b42; color: white; border: 0; padding: 9px 12px;
@@ -299,9 +327,26 @@ input[type="text"], input[type="number"], select, textarea {
   .tuner-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .form-grid { grid-template-columns: 1fr; }
-  .top-nav-bar { flex-direction: column; }
-  .editor { padding: 16px; }
+  body { padding: 10px; }
+  h1 { font-size: 20px; }
+  .subtitle { font-size: 13px; }
+  .form-grid { grid-template-columns: 1fr; gap: 10px; }
+  .loop-grid { grid-template-columns: 1fr; }
+  .top-nav-bar { flex-direction: column; gap: 6px; padding: 6px; margin-bottom: 12px; }
+  .nav-tab { padding: 9px 12px; font-size: 13.5px; }
+  .editor { padding: 14px; border-radius: 8px; }
+  .section-header-row h2, .course-section h2 { font-size: 15.5px; }
+  .student-row { flex-wrap: wrap; gap: 6px; padding: 8px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px; }
+  .student-row input { flex: 1 1 110px; font-size: 13.5px; padding: 8px 9px; }
+  .student-badge { flex: 1 1 100%; order: 4; font-size: 12px; padding: 7px 9px; background: #fff; }
+  .btn-fetch-row, .btn-remove { padding: 8px 10px; font-size: 12.5px; }
+  .student-bottom-controls { flex-direction: column; align-items: stretch; gap: 8px; }
+  .btn-group-left { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .btn-group-left button { padding: 8px 6px; font-size: 12px; text-align: center; }
+  .checkbox-group { justify-content: flex-start; }
+  .btn-step { width: 32px; height: 32px; font-size: 16px; }
+  .page-count-banner { padding: 9px 12px; font-size: 12.5px; }
+  #previewContainer { gap: 14px; }
 }
 
 #previewContainer {
@@ -314,7 +359,7 @@ input[type="text"], input[type="number"], select, textarea {
 
 .a4-page {
   position: relative; width: 210mm; height: 293mm; background: white;
-  padding: 5mm 8mm 5mm 6mm; box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+  padding: 3mm 8mm 3mm 6mm; box-shadow: 0 6px 20px rgba(0,0,0,0.18);
   border: 1px solid #ccc; display: flex; flex-direction: column;
   justify-content: space-between; align-items: center; transform-origin: top center; flex-shrink: 0;
 }
@@ -329,7 +374,11 @@ input[type="text"], input[type="number"], select, textarea {
 
 .cover { position: relative; width: fit-content; background: #fffdfc; overflow: hidden; }
 .border-red-double { border-style: double !important; border-color: #a52c51 !important; }
-.border-red-inner { border-style: double !important; border-color: #a52c51 !important; outline: 1.5px solid #a52c51 !important; outline-offset: -9px !important; }
+.border-red-inner { border-style: double !important; border-color: #a52c51 !important; }
+.border-red-inner::after {
+  content: ""; position: absolute; inset: 3.5px;
+  border: 1px solid #a52c51; pointer-events: none; z-index: 4;
+}
 .border-green-double { border-style: double !important; border-color: #176b42 !important; }
 .border-red-solid { border-style: solid !important; border-color: #a52c51 !important; }
 
@@ -344,37 +393,50 @@ input[type="text"], input[type="number"], select, textarea {
 .details { color: #4e852c; font-weight: bold; }
 .details p { margin: 0; display: flex; align-items: baseline; white-space: nowrap; }
 .details .label-text { display: inline-block; }
-.details .colon { width: 28px; text-align: center; display: inline-block; }
+.details .colon { text-align: center; display: inline-block; }
 
 .grid-1 { justify-content: center; }
-.grid-1 .main-title { font-size: 29pt; }
-.grid-1 .academic { font-size: 17.5pt; }
-.grid-1 .details { font-size: 15.5pt; line-height: 1.8; }
-.grid-1 .details .label-text { width: 165px; }
+.grid-1 .main-title { font-size: 31pt; }
+.grid-1 .academic { font-size: 19pt; }
+.grid-1 .details { font-size: 17pt; line-height: 1.85; }
+.grid-1 .details .label-text { width: 180px; }
 
-.grid-2 .main-title { font-size: 25pt; }
-.grid-2 .academic { font-size: 15pt; }
-.grid-2 .details { font-size: 13.5pt; line-height: 1.65; }
-.grid-2 .details .label-text { width: 150px; }
+.grid-2 { justify-content: space-evenly; gap: 6mm; }
+.grid-2 .main-title { font-size: 26pt; }
+.grid-2 .academic { font-size: 16pt; }
+.grid-2 .details { font-size: 14.5pt; line-height: 1.65; }
+.grid-2 .details .label-text { width: 160px; }
 
-.grid-3 .main-title { font-size: 21.5pt; }
-.grid-3 .academic { font-size: 13.5pt; }
-.grid-3 .details { font-size: 12pt; line-height: 1.48; }
-.grid-3 .details .label-text { width: 135px; }
+.grid-3 { justify-content: space-between; gap: 3.5mm; }
+.grid-3 .main-title { font-size: 22.5pt; }
+.grid-3 .academic { font-size: 14.2pt; }
+.grid-3 .details { font-size: 12.8pt; line-height: 1.5; }
+.grid-3 .details .label-text { width: 142px; }
 
-@page { size: A4 portrait; margin: 2mm 5mm; }
+@page { size: A4 portrait; margin: 0; }
 @media print {
-  body { margin: 0; padding: 0; background: white; }
-  .editor, h1, .subtitle, .dev-badge-wrap, .seo-sr-only, .top-nav-bar { display: none !important; }
-  #previewContainer { gap: 0 !important; display: block !important; }
-  .page-scale-wrapper { height: auto !important; display: block !important; overflow: visible !important; }
-  .a4-page {
-    width: 100% !important; height: 293mm !important; padding: 3mm 6mm 5mm 0 !important;
-    box-shadow: none !important; border: none !important; transform: none !important;
+  html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
+  .editor, h1, .subtitle, .dev-badge-wrap, .seo-sr-only, .top-nav-bar, .page-count-banner { display: none !important; }
+  #previewContainer { gap: 0 !important; display: block !important; width: 100% !important; }
+  .page-scale-wrapper {
+    height: 296mm !important; max-height: 296mm !important;
+    display: flex !important; justify-content: center !important; align-items: stretch !important;
+    overflow: hidden !important; margin: 0 !important; padding: 0 !important;
     page-break-after: always !important; break-after: page !important;
+    page-break-inside: avoid !important; break-inside: avoid !important;
   }
-  .cover { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .pdf-footer-credit { bottom: 3mm !important; right: 1mm !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .page-scale-wrapper:last-child {
+    page-break-after: auto !important; break-after: auto !important;
+  }
+  .a4-page {
+    width: 210mm !important; height: 296mm !important; max-height: 296mm !important;
+    padding: 3mm 8mm 3mm 6mm !important; margin: 0 !important;
+    box-shadow: none !important; border: none !important; transform: none !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important; break-inside: avoid !important;
+  }
+  .cover { print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid !important; }
+  .pdf-footer-credit { bottom: 4mm !important; right: 2.5mm !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 </style>
 </head>
@@ -460,10 +522,11 @@ input[type="text"], input[type="number"], select, textarea {
   </div>
 
   <div class="course-section">
-    <h2>2. Common Course Details</h2>
+    <h2>2. Course &amp; Academic Details</h2>
+    <div id="coursesContainer"></div>
+    <button type="button" class="btn-add-course" onclick="addCourseRow()">+ Add Another Course (Multiple Covers for Same ID)</button>
+
     <div class="form-grid">
-      <label>Course No. <span class="label-hint">(Auto-UPPERCASE)</span><input type="text" id="courseNo" value="SS 1101" placeholder="e.g. SS 1101"></label>
-      <label>Course Title<input type="text" id="courseTitle" value="Introductory Soil Science" placeholder="e.g. Introductory Soil Science"></label>
       <label>Group<input type="text" id="group" value="VI" placeholder="e.g. VI"></label>
       <label>Section<input type="text" id="section" value="B" placeholder="e.g. B"></label>
       <label>Session <span class="label-hint" id="sessionHint">(Auto-updated from ID)</span><input type="text" id="session" value="2025-2026" placeholder="e.g. 2025-2026"></label>
@@ -518,27 +581,36 @@ input[type="text"], input[type="number"], select, textarea {
         <div class="tuner-box">
           <div class="tuner-box-header"><h4>Top-Left Logo</h4><button type="button" class="btn-mini-reset" onclick="resetSection('copLogo')">Reset</button></div>
           <p class="box-desc">Change top-left logo size, position &amp; header spacing</p>
-          <div class="control-item"><div class="control-header"><span>Logo Size (px)</span><strong id="val_tlSize">88px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('tlSize', -2)">-</button><input type="range" id="tlSize" min="40" max="150" step="2" value="88"><button type="button" class="btn-step" onclick="stepControl('tlSize', 2)">+</button></div></div>
-          <div class="control-item"><div class="control-header"><span>Vertical Position (Top)</span><strong id="val_tlTop">0px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('tlTop', -2)">-</button><input type="range" id="tlTop" min="-20" max="40" step="2" value="0"><button type="button" class="btn-step" onclick="stepControl('tlTop', 2)">+</button></div></div>
-          <div class="control-item"><div class="control-header"><span>Horizontal Position (Left)</span><strong id="val_tlLeft">8px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('tlLeft', -2)">-</button><input type="range" id="tlLeft" min="-10" max="60" step="2" value="8"><button type="button" class="btn-step" onclick="stepControl('tlLeft', 2)">+</button></div></div>
-          <div class="control-item"><div class="control-header"><span>Header Left Spacing</span><strong id="val_headPad">98px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('headPad', -2)">-</button><input type="range" id="headPad" min="50" max="170" step="2" value="98"><button type="button" class="btn-step" onclick="stepControl('headPad', 2)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Logo Size (px)</span><strong id="val_tlSize">108px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('tlSize', -2)">-</button><input type="range" id="tlSize" min="36" max="170" step="2" value="108"><button type="button" class="btn-step" onclick="stepControl('tlSize', 2)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Vertical Position (Top)</span><strong id="val_tlTop">-14px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('tlTop', -2)">-</button><input type="range" id="tlTop" min="-36" max="45" step="2" value="-14"><button type="button" class="btn-step" onclick="stepControl('tlTop', 2)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Horizontal Position (Left)</span><strong id="val_tlLeft">-4px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('tlLeft', -2)">-</button><input type="range" id="tlLeft" min="-25" max="60" step="2" value="-4"><button type="button" class="btn-step" onclick="stepControl('tlLeft', 2)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Header Left Spacing</span><strong id="val_headPad">94px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('headPad', -2)">-</button><input type="range" id="headPad" min="40" max="180" step="2" value="94"><button type="button" class="btn-step" onclick="stepControl('headPad', 2)">+</button></div></div>
         </div>
         <div class="tuner-box">
           <div class="tuner-box-header"><h4>Center Watermark Logo</h4><button type="button" class="btn-mini-reset" onclick="resetSection('watermark')">Reset</button></div>
           <p class="box-desc">Change watermark width, height, position &amp; opacity</p>
-          <div class="control-item"><div class="control-header"><span>Watermark Width</span><strong id="val_wmWidth">240px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('wmWidth', -4)">-</button><input type="range" id="wmWidth" min="100" max="480" step="4" value="240"><button type="button" class="btn-step" onclick="stepControl('wmWidth', 4)">+</button></div></div>
-          <div class="control-item"><div class="control-header"><span>Watermark Height</span><strong id="val_wmHeight">240px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('wmHeight', -4)">-</button><input type="range" id="wmHeight" min="100" max="420" step="4" value="240"><button type="button" class="btn-step" onclick="stepControl('wmHeight', 4)">+</button></div></div>
-          <div class="control-item"><div class="control-header"><span>Vertical Position (Top %)</span><strong id="val_wmTop">66%</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('wmTop', -1)">-</button><input type="range" id="wmTop" min="30" max="85" step="1" value="66"><button type="button" class="btn-step" onclick="stepControl('wmTop', 1)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Watermark Width</span><strong id="val_wmWidth">312px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('wmWidth', -4)">-</button><input type="range" id="wmWidth" min="80" max="520" step="4" value="312"><button type="button" class="btn-step" onclick="stepControl('wmWidth', 4)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Watermark Height</span><strong id="val_wmHeight">276px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('wmHeight', -4)">-</button><input type="range" id="wmHeight" min="80" max="480" step="4" value="276"><button type="button" class="btn-step" onclick="stepControl('wmHeight', 4)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Vertical Position (Top %)</span><strong id="val_wmTop">65%</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('wmTop', -1)">-</button><input type="range" id="wmTop" min="25" max="85" step="1" value="65"><button type="button" class="btn-step" onclick="stepControl('wmTop', 1)">+</button></div></div>
           <div class="control-item"><div class="control-header"><span>Horizontal Position (Left %)</span><strong id="val_wmLeft">50%</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('wmLeft', -1)">-</button><input type="range" id="wmLeft" min="20" max="80" step="1" value="50"><button type="button" class="btn-step" onclick="stepControl('wmLeft', 1)">+</button></div></div>
-          <div class="control-item"><div class="control-header"><span>Watermark Opacity</span><strong id="val_wmOpacity">0.12</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('wmOpacity', -0.02)">-</button><input type="range" id="wmOpacity" min="0.04" max="0.36" step="0.02" value="0.12"><button type="button" class="btn-step" onclick="stepControl('wmOpacity', 0.02)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Watermark Opacity</span><strong id="val_wmOpacity">0.18</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('wmOpacity', -0.02)">-</button><input type="range" id="wmOpacity" min="0.02" max="0.50" step="0.02" value="0.18"><button type="button" class="btn-step" onclick="stepControl('wmOpacity', 0.02)">+</button></div></div>
         </div>
         <div class="tuner-box">
           <div class="tuner-box-header"><h4>Cover Box &amp; Outline</h4><button type="button" class="btn-mini-reset" onclick="resetSection('outline')">Reset</button></div>
           <p class="box-desc">Change cover width, inner padding &amp; border thickness</p>
-          <div class="control-item"><div class="control-header"><span>Cover Box Width (mm)</span><strong id="val_boxWidth">148mm</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('boxWidth', -2)">-</button><input type="range" id="boxWidth" min="120" max="196" step="2" value="148"><button type="button" class="btn-step" onclick="stepControl('boxWidth', 2)">+</button></div></div>
-          <div class="control-item"><div class="control-header"><span>Top &amp; Bottom Padding</span><strong id="val_padY">16px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('padY', -2)">-</button><input type="range" id="padY" min="6" max="46" step="2" value="16"><button type="button" class="btn-step" onclick="stepControl('padY', 2)">+</button></div></div>
-          <div class="control-item"><div class="control-header"><span>Left &amp; Right Padding</span><strong id="val_padX">26px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('padX', -2)">-</button><input type="range" id="padX" min="10" max="60" step="2" value="26"><button type="button" class="btn-step" onclick="stepControl('padX', 2)">+</button></div></div>
-          <div class="control-item"><div class="control-header"><span>Outline / Border Thickness</span><strong id="val_borderW">5px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('borderW', -0.5)">-</button><input type="range" id="borderW" min="1" max="12" step="0.5" value="5"><button type="button" class="btn-step" onclick="stepControl('borderW', 0.5)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Cover Box Width (mm)</span><strong id="val_boxWidth">156mm</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('boxWidth', -2)">-</button><input type="range" id="boxWidth" min="110" max="200" step="2" value="156"><button type="button" class="btn-step" onclick="stepControl('boxWidth', 2)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Top &amp; Bottom Padding</span><strong id="val_padY">8px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('padY', -2)">-</button><input type="range" id="padY" min="2" max="54" step="2" value="8"><button type="button" class="btn-step" onclick="stepControl('padY', 2)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Left &amp; Right Padding</span><strong id="val_padX">30px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('padX', -2)">-</button><input type="range" id="padX" min="8" max="68" step="2" value="30"><button type="button" class="btn-step" onclick="stepControl('padX', 2)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Outline / Border Thickness</span><strong id="val_borderW">12px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('borderW', -0.5)">-</button><input type="range" id="borderW" min="1" max="16" step="0.5" value="12"><button type="button" class="btn-step" onclick="stepControl('borderW', 0.5)">+</button></div></div>
+        </div>
+        <div class="tuner-box">
+          <div class="tuner-box-header"><h4>Text &amp; Typography</h4><button type="button" class="btn-mini-reset" onclick="resetSection('typography')">Reset</button></div>
+          <p class="box-desc">Adjust Title, Degree, Course/Name text size &amp; line spacing</p>
+          <div class="control-item"><div class="control-header"><span>Main Title Size (pt)</span><strong id="val_titleSize">22.5pt</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('titleSize', -0.5)">-</button><input type="range" id="titleSize" min="16" max="38" step="0.5" value="22.5"><button type="button" class="btn-step" onclick="stepControl('titleSize', 0.5)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Degree &amp; Period Size (pt)</span><strong id="val_acadSize">14.2pt</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('acadSize', -0.4)">-</button><input type="range" id="acadSize" min="10" max="24" step="0.4" value="14.2"><button type="button" class="btn-step" onclick="stepControl('acadSize', 0.4)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Course / Name / ID Size (pt)</span><strong id="val_detailSize">12.8pt</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('detailSize', -0.4)">-</button><input type="range" id="detailSize" min="9" max="22" step="0.4" value="12.8"><button type="button" class="btn-step" onclick="stepControl('detailSize', 0.4)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Details Line Spacing</span><strong id="val_detailLine">1.50</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('detailLine', -0.05)">-</button><input type="range" id="detailLine" min="1.15" max="2.30" step="0.05" value="1.50"><button type="button" class="btn-step" onclick="stepControl('detailLine', 0.05)">+</button></div></div>
+          <div class="control-item"><div class="control-header"><span>Label Column Width (px)</span><strong id="val_labelW">142px</strong></div><div class="stepper-row"><button type="button" class="btn-step" onclick="stepControl('labelW', -4)">-</button><input type="range" id="labelW" min="100" max="230" step="4" value="142"><button type="button" class="btn-step" onclick="stepControl('labelW', 4)">+</button></div></div>
         </div>
       </div>
       <button type="button" class="btn-reset" onclick="resetTuner()">Overall Reset (Restore All Defaults)</button>
@@ -548,11 +620,15 @@ input[type="text"], input[type="number"], select, textarea {
   <button type="button" class="btn-print" onclick="printPDF()">Print PDF / Download PDF</button>
 </section>
 
+<div class="page-count-banner" id="pageCountBanner">
+  <span id="pageCountText">Total Covers: 1 (1 Student × 1 Course) • 1 A4 Page</span>
+  <span style="font-size:12px; color:#555; font-weight:normal;">Tip: Use "+ Add Another Course" for multiple covers of the same ID</span>
+</div>
 <div id="previewContainer"></div>`;
 
-  const _0xCourseNoInput = _0xD.getElementById("courseNo");
   const _0xDL = _0xD.createElement("datalist");
   _0xDL.id = "bauCourseDatalist";
+  _0xD.body.appendChild(_0xDL);
 
   function _0xRefreshCourseDatalist() {
     _0xDL.innerHTML = "";
@@ -563,16 +639,16 @@ input[type="text"], input[type="number"], select, textarea {
       _0xDL.appendChild(opt);
     });
   }
-  if (_0xCourseNoInput) {
-    _0xRefreshCourseDatalist();
-    _0xCourseNoInput.setAttribute("list", "bauCourseDatalist");
-    _0xCourseNoInput.parentNode.appendChild(_0xDL);
-  }
+  _0xRefreshCourseDatalist();
+
+  let _0xCOURSES = [
+    { courseNo: "SS 1101", courseTitle: "Introductory Soil Science" }
+  ];
 
   if (typeof DATA.syncLiveCourses === "function") {
     DATA.syncLiveCourses(() => {
       _0xRefreshCourseDatalist();
-      _0xHandleCourseCodeLogic();
+      if (_0xCOURSES.length > 0) _0xHandleCourseCodeLogic(0, _0xCOURSES[0].courseNo, true);
     });
   }
 
@@ -586,60 +662,185 @@ input[type="text"], input[type="number"], select, textarea {
   let _0xAutoFetchEnabled = true;
 
   const _0xPR = {
-    1: { tlSize: 108, tlTop: -2, tlLeft: 6, headPad: 116, wmWidth: 332, wmHeight: 332, wmTop: 65, wmLeft: 50, wmOpacity: 0.12, boxWidth: 164, padY: 28, padX: 36, borderW: 5 },
-    2: { tlSize: 96,  tlTop: -2, tlLeft: 6, headPad: 104, wmWidth: 284, wmHeight: 284, wmTop: 65, wmLeft: 50, wmOpacity: 0.12, boxWidth: 158, padY: 20, padX: 30, borderW: 5 },
-    3: { tlSize: 88,  tlTop: 0,  tlLeft: 8, headPad: 98,  wmWidth: 240, wmHeight: 240, wmTop: 66, wmLeft: 50, wmOpacity: 0.12, boxWidth: 148, padY: 13, padX: 26, borderW: 5 }
+    1: {
+      tlSize: 116, tlTop: -18, tlLeft: -8, headPad: 120,
+      wmWidth: 400, wmHeight: 372, wmTop: 65, wmLeft: 50, wmOpacity: 0.18,
+      boxWidth: 168, padY: 24, padX: 36, borderW: 12,
+      titleSize: 31, acadSize: 19, detailSize: 17, detailLine: 1.85, labelW: 180
+    },
+    2: {
+      tlSize: 108, tlTop: -18, tlLeft: -8, headPad: 108,
+      wmWidth: 340, wmHeight: 304, wmTop: 63, wmLeft: 50, wmOpacity: 0.18,
+      boxWidth: 162, padY: 22, padX: 30, borderW: 12,
+      titleSize: 26, acadSize: 16, detailSize: 14.5, detailLine: 1.65, labelW: 160
+    },
+    3: {
+      tlSize: 108, tlTop: -14, tlLeft: -4, headPad: 94,
+      wmWidth: 312, wmHeight: 276, wmTop: 65, wmLeft: 50, wmOpacity: 0.18,
+      boxWidth: 156, padY: 8, padX: 30, borderW: 12,
+      titleSize: 22.5, acadSize: 14.2, detailSize: 12.8, detailLine: 1.50, labelW: 142
+    }
   };
 
   const _0xSEC = {
     copLogo: ["tlSize", "tlTop", "tlLeft", "headPad"],
     watermark: ["wmWidth", "wmHeight", "wmTop", "wmLeft", "wmOpacity"],
-    outline: ["boxWidth", "padY", "padX", "borderW"]
+    outline: ["boxWidth", "padY", "padX", "borderW"],
+    typography: ["titleSize", "acadSize", "detailSize", "detailLine", "labelW"]
   };
 
-  const _0xTF = ["tlSize", "tlTop", "tlLeft", "headPad", "wmWidth", "wmHeight", "wmTop", "wmLeft", "wmOpacity", "boxWidth", "padY", "padX", "borderW"];
+  const _0xTF = [
+    "tlSize", "tlTop", "tlLeft", "headPad",
+    "wmWidth", "wmHeight", "wmTop", "wmLeft", "wmOpacity",
+    "boxWidth", "padY", "padX", "borderW",
+    "titleSize", "acadSize", "detailSize", "detailLine", "labelW"
+  ];
 
-  function _0xAutoDetectSessionFromId(idStr) {
-    const clean = (idStr || "").trim();
-    if (!_0xSessionManuallyEdited && /^\d{2,}/.test(clean)) {
-      const yy = parseInt(clean.slice(0, 2), 10);
+  function _0xEscapeHtml(str) {
+    return (str || "").replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"":"&quot;", "'": "&#39;"
+    }[ch]));
+  }
+
+  function _0xParseBauIdMeta(cleanId) {
+    const result = { session: null, degPrefix: null };
+    if (/^\d{2,}/.test(cleanId)) {
+      const yy = parseInt(cleanId.slice(0, 2), 10);
       const endYear = 2000 + yy;
       const startYear = endYear - 1;
-      const sessionEl = _0xD.getElementById("session");
-      const hintEl = _0xD.getElementById("sessionHint");
-      if (sessionEl) sessionEl.value = `${startYear}-${endYear}`;
-      if (hintEl) hintEl.textContent = "(Auto-updated from ID)";
+      result.session = `${startYear}-${endYear}`;
     }
-    if (!_0xDegreeManuallyEdited && /^\d{4,}/.test(clean)) {
-      const facCode = clean.slice(2, 4);
-      const degPrefix = _0xFACULTY_DEGREE_MAP[facCode];
+    if (/^\d{4,}/.test(cleanId)) {
+      const facCode = cleanId.slice(2, 4);
+      if (_0xFACULTY_DEGREE_MAP[facCode]) {
+        result.degPrefix = _0xFACULTY_DEGREE_MAP[facCode];
+      }
+    }
+    return result;
+  }
+
+  function _0xExtractCourseLevelSem(courseNo) {
+    const cleanCode = (courseNo || "").toUpperCase().trim().replace(/[-_]+/g, " ").replace(/\s+/g, " ");
+    const digits = (cleanCode.match(/\d+/) || [""])[0];
+    if (digits.length >= 2) {
+      const lvl = parseInt(digits[0], 10);
+      const sem = parseInt(digits[1], 10);
+      if (lvl >= 1 && lvl <= 5 && (sem === 1 || sem === 2)) {
+        return `Level-${lvl}, Semester-${sem}`;
+      }
+    }
+    return null;
+  }
+
+  function _0xResolveStudentMeta(cleanId, courseNo) {
+    const fallbackSession = _0xD.getElementById("session").value.trim() || " ";
+    const fallbackDegree = _0xD.getElementById("degree").value.trim() || " ";
+    const parsed = _0xParseBauIdMeta(cleanId);
+    const session = (!_0xSessionManuallyEdited && parsed.session) ? parsed.session : fallbackSession;
+
+    let degree = fallbackDegree;
+    if (!_0xDegreeManuallyEdited && parsed.degPrefix) {
+      const courseLvl = _0xExtractCourseLevelSem(courseNo);
+      const fallbackLvlMatch = fallbackDegree.match(/(Level-\d+,\s*Semester-\d+)/i);
+      const lvlPart = courseLvl || (fallbackLvlMatch ? fallbackLvlMatch[1] : "Level-1, Semester-1");
+      degree = `${parsed.degPrefix} ${lvlPart}`;
+    } else if (!_0xDegreeManuallyEdited) {
+      const courseLvl = _0xExtractCourseLevelSem(courseNo);
+      if (courseLvl && /Level-\d+,\s*Semester-\d+/i.test(fallbackDegree)) {
+        degree = fallbackDegree.replace(/Level-\d+,\s*Semester-\d+/i, courseLvl);
+      }
+    }
+
+    return { session, degree };
+  }
+
+  function _0xSyncFallbackFieldsFromFirstId() {
+    const firstValid = _0xST.find(s => /^\d{2,}/.test((s.id || "").trim()));
+    if (!firstValid) return;
+    const meta = _0xParseBauIdMeta(firstValid.id.trim());
+    const sessionEl = _0xD.getElementById("session");
+    if (!_0xSessionManuallyEdited && meta.session && sessionEl) {
+      sessionEl.value = meta.session;
+    }
+    if (!_0xDegreeManuallyEdited && meta.degPrefix) {
       const degEl = _0xD.getElementById("degree");
-      if (degPrefix && degEl) {
+      if (degEl) {
         const curVal = degEl.value.trim();
         const lvlMatch = curVal.match(/(Level-\d+,\s*Semester-\d+)/i);
         const lvlPart = lvlMatch ? lvlMatch[1] : "Level-1, Semester-1";
-        degEl.value = `${degPrefix} ${lvlPart}`;
+        degEl.value = `${meta.degPrefix} ${lvlPart}`;
       }
     }
   }
 
-  function _0xHandleCourseCodeLogic() {
-    const courseNoEl = _0xD.getElementById("courseNo");
-    if (!courseNoEl) return;
+  function _0xRenderCourseCards() {
+    const container = _0xD.getElementById("coursesContainer");
+    if (!container) return;
+    let html = "";
+    _0xCOURSES.forEach((crs, idx) => {
+      html += `
+        <div class="course-card">
+          <div class="course-card-header">
+            <span class="course-card-title">Course #${idx + 1}</span>
+            ${_0xCOURSES.length > 1 ? `<button type="button" class="btn-remove-course" onclick="removeCourseRow(${idx})">&#10005; Remove</button>` : ""}
+          </div>
+          <div class="form-grid">
+            <label>Course No. <span class="label-hint">(Auto-UPPERCASE)</span>
+              <input type="text" list="bauCourseDatalist" value="${_0xEscapeHtml(crs.courseNo)}" placeholder="e.g. SS 1101"
+                oninput="handleCourseInput(${idx}, this.value, this)">
+            </label>
+            <label>Course Title
+              <input type="text" id="courseTitle_${idx}" value="${_0xEscapeHtml(crs.courseTitle)}" placeholder="e.g. Introductory Soil Science"
+                oninput="updateCourseTitle(${idx}, this.value)">
+            </label>
+          </div>
+        </div>`;
+    });
+    container.innerHTML = html;
+  }
 
-    const rawUpper = courseNoEl.value.toUpperCase();
-    if (courseNoEl.value !== rawUpper) {
-      const pos = courseNoEl.selectionStart;
-      courseNoEl.value = rawUpper;
-      if (typeof pos === "number") courseNoEl.setSelectionRange(pos, pos);
+  _0xW.addCourseRow = function() {
+    const last = _0xCOURSES[_0xCOURSES.length - 1];
+    _0xCOURSES.push({
+      courseNo: last ? last.courseNo : "SS 1101",
+      courseTitle: last ? last.courseTitle : "Introductory Soil Science"
+    });
+    _0xRenderCourseCards();
+    _0xRenderAll();
+  };
+
+  _0xW.removeCourseRow = function(idx) {
+    if (_0xCOURSES.length <= 1) return;
+    _0xCOURSES.splice(idx, 1);
+    _0xRenderCourseCards();
+    _0xRenderAll();
+  };
+
+  _0xW.updateCourseTitle = function(idx, val) {
+    if (_0xCOURSES[idx]) {
+      _0xCOURSES[idx].courseTitle = val;
+      _0xRenderAll();
     }
+  };
+
+  function _0xHandleCourseCodeLogic(idx, rawVal, silent, inputEl) {
+    const crs = _0xCOURSES[idx];
+    if (!crs) return;
+
+    const rawUpper = (rawVal !== undefined ? rawVal : crs.courseNo).toUpperCase();
+    if (inputEl && inputEl.value !== rawUpper) {
+      const pos = inputEl.selectionStart;
+      inputEl.value = rawUpper;
+      if (typeof pos === "number") inputEl.setSelectionRange(pos, pos);
+    }
+    crs.courseNo = rawUpper;
 
     const cleanCode = rawUpper.trim().replace(/[-_]+/g, " ").replace(/\s+/g, " ");
     const compactMatch = cleanCode.match(/^([A-Z]+)\s*(\d+)$/);
     const lookupKey = compactMatch ? `${compactMatch[1]} ${compactMatch[2]}` : cleanCode;
     const digits = compactMatch ? compactMatch[2] : (cleanCode.match(/\d+/) || [""])[0];
 
-    if (!_0xDegreeManuallyEdited && digits.length >= 2) {
+    if (idx === 0 && !_0xDegreeManuallyEdited && digits.length >= 2) {
       const lvl = parseInt(digits[0], 10);
       const sem = parseInt(digits[1], 10);
       if (lvl >= 1 && lvl <= 5 && (sem === 1 || sem === 2)) {
@@ -658,11 +859,17 @@ input[type="text"], input[type="number"], select, textarea {
     }
 
     const exactCourse = _0xCOURSE_CATALOG[lookupKey];
-    const titleEl = _0xD.getElementById("courseTitle");
-    if (exactCourse && titleEl) {
-      titleEl.value = exactCourse.title;
+    const titleEl = _0xD.getElementById(`courseTitle_${idx}`);
+    if (exactCourse) {
+      crs.courseTitle = exactCourse.title;
+      if (titleEl) titleEl.value = exactCourse.title;
     }
+    if (!silent) _0xRenderAll();
   }
+
+  _0xW.handleCourseInput = function(idx, val, inputEl) {
+    _0xHandleCourseCodeLogic(idx, val, false, inputEl);
+  };
 
   function _0xSetStatus(msg, color, showStop) {
     const el = _0xD.getElementById("apiStatus");
@@ -822,8 +1029,7 @@ input[type="text"], input[type="number"], select, textarea {
     _0xIsBulkFetching = true;
     _0xAbortFlag = false;
 
-    const firstValid = _0xST.find(s => /^\d{2,}/.test((s.id || "").trim()));
-    if (firstValid) _0xAutoDetectSessionFromId(firstValid.id);
+    _0xSyncFallbackFieldsFromFirstId();
 
     const total = _0xST.length;
     let processed = 0;
@@ -877,7 +1083,6 @@ input[type="text"], input[type="number"], select, textarea {
   _0xW.removeAllStudents = function() {
     _0xAbortFlag = true;
     _0xIsBulkFetching = false;
-    _0xSessionManuallyEdited = false;
     _0xDegreeManuallyEdited = false;
     Object.keys(_0xDebounceTimers).forEach(k => clearTimeout(_0xDebounceTimers[k]));
     _0xST = [{ id: "", name: "", reg: "", status: "" }];
@@ -910,11 +1115,9 @@ input[type="text"], input[type="number"], select, textarea {
     });
 
     if (_0xrep) {
-      _0xSessionManuallyEdited = false;
-      _0xST = _0xprs;
+        _0xST = _0xprs;
     } else if (_0xST.length === 1 && !_0xST[0].id.trim()) {
-      _0xSessionManuallyEdited = false;
-      _0xST = _0xprs;
+        _0xST = _0xprs;
     } else {
       _0xST = _0xST.concat(_0xprs);
     }
@@ -925,8 +1128,7 @@ input[type="text"], input[type="number"], select, textarea {
     if (chkBulk) chkBulk.checked = false;
     if (bulkBox) bulkBox.classList.remove("open");
 
-    const firstValid = _0xST.find(s => /^\d{2,}/.test((s.id || "").trim()));
-    if (firstValid) _0xAutoDetectSessionFromId(firstValid.id);
+    _0xSyncFallbackFieldsFromFirstId();
 
     _0xRenderInputs();
     _0xRenderAll();
@@ -962,11 +1164,9 @@ input[type="text"], input[type="number"], select, textarea {
       }
     }
     if (_0xrep) {
-      _0xSessionManuallyEdited = false;
-      _0xST = _0xgen;
+        _0xST = _0xgen;
     } else if (_0xST.length === 1 && !_0xST[0].id.trim()) {
-      _0xSessionManuallyEdited = false;
-      _0xST = _0xgen;
+        _0xST = _0xgen;
     } else {
       _0xST = _0xST.concat(_0xgen);
     }
@@ -974,8 +1174,7 @@ input[type="text"], input[type="number"], select, textarea {
     _0xD.getElementById("chkLoop").checked = false;
     _0xD.getElementById("loopGenBox").classList.remove("open");
 
-    const firstValid = _0xST.find(s => /^\d{2,}/.test((s.id || "").trim()));
-    if (firstValid) _0xAutoDetectSessionFromId(firstValid.id);
+    _0xSyncFallbackFieldsFromFirstId();
 
     _0xRenderInputs();
     _0xRenderAll();
@@ -1035,6 +1234,11 @@ input[type="text"], input[type="number"], select, textarea {
     _0xD.getElementById("val_padY").textContent = _0xv.padY + "px";
     _0xD.getElementById("val_padX").textContent = _0xv.padX + "px";
     _0xD.getElementById("val_borderW").textContent = _0xv.borderW + "px";
+    _0xD.getElementById("val_titleSize").textContent = _0xv.titleSize + "pt";
+    _0xD.getElementById("val_acadSize").textContent = _0xv.acadSize + "pt";
+    _0xD.getElementById("val_detailSize").textContent = _0xv.detailSize + "pt";
+    _0xD.getElementById("val_detailLine").textContent = parseFloat(_0xv.detailLine).toFixed(2);
+    _0xD.getElementById("val_labelW").textContent = _0xv.labelW + "px";
     return _0xv;
   }
 
@@ -1064,18 +1268,18 @@ input[type="text"], input[type="number"], select, textarea {
         const b = _0xGetBadgeInfo(_0xs);
         html += `
           <div class="student-row">
-            <input type="text" placeholder="Student ID (e.g. 2602149)" value="${_0xs.id}"
+            <input type="text" placeholder="Student ID (e.g. 2602149)" value="${_0xEscapeHtml(_0xs.id)}"
               oninput="updateStudentId(${_0xi}, this.value)">
-            <div id="badge_${_0xi}" class="${b.cls}" title="${b.text}">${b.text}</div>
+            <div id="badge_${_0xi}" class="${b.cls}" title="${_0xEscapeHtml(b.text)}">${_0xEscapeHtml(b.text)}</div>
             <button type="button" class="btn-fetch-row" title="Re-fetch" onclick="fetchStudentRow(${_0xi})">&#8635;</button>
             ${_0xST.length > 1 ? `<button type="button" class="btn-remove" onclick="removeStudentRow(${_0xi})">X</button>` : ""}
           </div>`;
       } else {
         html += `
           <div class="student-row">
-            <input type="text" placeholder="Student ID (e.g. 2602149)" value="${_0xs.id}"
+            <input type="text" placeholder="Student ID (e.g. 2602149)" value="${_0xEscapeHtml(_0xs.id)}"
               oninput="updateStudentId(${_0xi}, this.value)">
-            <input type="text" placeholder="Reg. No. (e.g. 61046)" value="${_0xs.reg}"
+            <input type="text" placeholder="Reg. No. (e.g. 61046)" value="${_0xEscapeHtml(_0xs.reg)}"
               oninput="updateStudentReg(${_0xi}, this.value)">
             ${_0xST.length > 1 ? `<button type="button" class="btn-remove" onclick="removeStudentRow(${_0xi})">X</button>` : ""}
           </div>`;
@@ -1104,7 +1308,7 @@ input[type="text"], input[type="number"], select, textarea {
     _0xST[_0xi].id = _0xv;
 
     if (_0xi === 0 && /^\d{2,}/.test(clean)) {
-      _0xAutoDetectSessionFromId(clean);
+      _0xSyncFallbackFieldsFromFirstId();
     }
 
     if (!_0xAutoFetchEnabled) {
@@ -1151,15 +1355,9 @@ input[type="text"], input[type="number"], select, textarea {
   };
 
   function _0xGetCommon() {
-    const courseNoEl = _0xD.getElementById("courseNo");
-    const rawCourseNo = courseNoEl ? courseNoEl.value.toUpperCase() : "";
     return {
-      courseNo: rawCourseNo.trim() || " ",
-      courseTitle: _0xD.getElementById("courseTitle").value.trim() || " ",
       group: _0xD.getElementById("group").value.trim() || " ",
       section: _0xD.getElementById("section").value.trim() || " ",
-      session: _0xD.getElementById("session").value.trim() || " ",
-      degree: _0xD.getElementById("degree").value.trim() || " ",
       period: _0xD.getElementById("period").value.trim() || " ",
       borderClass: _0xD.getElementById("borderStyle").value,
       showWatermark: _0xD.getElementById("watermarkToggle").value === "yes",
@@ -1167,13 +1365,24 @@ input[type="text"], input[type="number"], select, textarea {
     };
   }
 
-  function _0xBuildCover(_0xinf, _0xstd, _0xt) {
-    const _0xwm = _0xinf.showWatermark ? `<div class="watermark" style="width:${_0xt.wmWidth}px; height:${_0xt.wmHeight}px; top:${_0xt.wmTop}%; left:${_0xt.wmLeft}%; opacity:${_0xt.wmOpacity};"><img alt="" src="bau-logo.png"></div>` : "";
+  function _0xBuildCover(_0xinf, _0xitem, _0xt) {
+    const _0xstd = _0xitem.student;
+    const _0xcrs = _0xitem.course;
+    const _0xmeta = _0xResolveStudentMeta((_0xstd.id || "").trim(), _0xcrs.courseNo);
+    const _0xwm = _0xinf.showWatermark ? `<div class="watermark" style="width:${_0xt.wmWidth}px; height:${_0xt.wmHeight}px; top:${_0xt.wmTop}%; left:${_0xt.wmLeft}%; opacity:${_0xt.wmOpacity};"><img alt="" src="bau-logo.png" onerror="this.style.display='none'"></div>` : "";
     const _0xcs = `min-width:${_0xt.boxWidth}mm; padding:${_0xt.padY}px ${_0xt.padX}px; border-width:${_0xt.borderW}px;`;
     const _0xls = `width:${_0xt.tlSize}px; height:${_0xt.tlSize}px; top:${_0xt.tlTop}px; left:${_0xt.tlLeft}px;`;
     const _0xhs = `padding-left:${_0xt.headPad}px; margin-bottom:${Math.max(8, Math.round(_0xt.padY * 0.7))}px;`;
-    const _0xnameRow = _0xinf.showName ? `<p><span class="label-text">Name</span><span class="colon">:</span><span class="value">${_0xstd.name || " "}</span></p>` : "";
-    return `<div class="cover ${_0xinf.borderClass}" style="${_0xcs}">${_0xwm}<div class="inside"><div class="logo-area" style="${_0xls}"><img alt="BAU logo" src="bau-logo.png"></div><div class="heading-area" style="${_0xhs}"><div class="main-title">PRACTICAL NOTEBOOK</div><div class="academic"><div>${_0xinf.degree}</div><div>${_0xinf.period}</div></div></div><div class="details"><p><span class="label-text">Course No.</span><span class="colon">:</span><span class="value">${_0xinf.courseNo}</span></p><p><span class="label-text">Course Title</span><span class="colon">:</span><span class="value">${_0xinf.courseTitle}</span></p>${_0xnameRow}<p><span class="label-text">ID No.</span><span class="colon">:</span><span class="value">${_0xstd.id || " "}</span></p><p><span class="label-text">Reg. No.</span><span class="colon">:</span><span class="value">${_0xstd.reg || " "}</span></p><p><span class="label-text">Group</span><span class="colon">:</span><span class="value">${_0xinf.group}</span></p><p><span class="label-text">Section</span><span class="colon">:</span><span class="value">${_0xinf.section}</span></p><p><span class="label-text">Session</span><span class="colon">:</span><span class="value">${_0xinf.session}</span></p></div></div></div>`;
+    const _0xtitleStyle = `font-size:${_0xt.titleSize}pt;`;
+    const _0xacadStyle = `font-size:${_0xt.acadSize}pt;`;
+    const _0xdetStyle = `font-size:${_0xt.detailSize}pt; line-height:${_0xt.detailLine};`;
+    const _0xlblStyle = `width:${_0xt.labelW}px;`;
+    const _0xcolonW = Math.max(18, Math.round(parseFloat(_0xt.detailSize) * 1.8));
+    const _0xcolStyle = `width:${_0xcolonW}px;`;
+    const _0xnameRow = _0xinf.showName ? `<p><span class="label-text" style="${_0xlblStyle}">Name</span><span class="colon" style="${_0xcolStyle}">:</span><span class="value">${_0xEscapeHtml(_0xstd.name || " ")}</span></p>` : "";
+    const cNo = (_0xcrs.courseNo || "").toUpperCase().trim() || " ";
+    const cTitle = (_0xcrs.courseTitle || "").trim() || " ";
+    return `<div class="cover ${_0xinf.borderClass}" style="${_0xcs}">${_0xwm}<div class="inside"><div class="logo-area" style="${_0xls}"><img alt="BAU logo" src="bau-logo.png" onerror="this.style.display='none'"></div><div class="heading-area" style="${_0xhs}"><div class="main-title" style="${_0xtitleStyle}">PRACTICAL NOTEBOOK</div><div class="academic" style="${_0xacadStyle}"><div>${_0xEscapeHtml(_0xmeta.degree)}</div><div>${_0xEscapeHtml(_0xinf.period)}</div></div></div><div class="details" style="${_0xdetStyle}"><p><span class="label-text" style="${_0xlblStyle}">Course No.</span><span class="colon" style="${_0xcolStyle}">:</span><span class="value">${_0xEscapeHtml(cNo)}</span></p><p><span class="label-text" style="${_0xlblStyle}">Course Title</span><span class="colon" style="${_0xcolStyle}">:</span><span class="value">${_0xEscapeHtml(cTitle)}</span></p>${_0xnameRow}<p><span class="label-text" style="${_0xlblStyle}">ID No.</span><span class="colon" style="${_0xcolStyle}">:</span><span class="value">${_0xEscapeHtml(_0xstd.id || " ")}</span></p><p><span class="label-text" style="${_0xlblStyle}">Reg. No.</span><span class="colon" style="${_0xcolStyle}">:</span><span class="value">${_0xEscapeHtml(_0xstd.reg || " ")}</span></p><p><span class="label-text" style="${_0xlblStyle}">Group</span><span class="colon" style="${_0xcolStyle}">:</span><span class="value">${_0xEscapeHtml(_0xinf.group)}</span></p><p><span class="label-text" style="${_0xlblStyle}">Section</span><span class="colon" style="${_0xcolStyle}">:</span><span class="value">${_0xEscapeHtml(_0xinf.section)}</span></p><p><span class="label-text" style="${_0xlblStyle}">Session</span><span class="colon" style="${_0xcolStyle}">:</span><span class="value">${_0xEscapeHtml(_0xmeta.session)}</span></p></div></div></div>`;
   }
 
   function _0xScale() {
@@ -1197,33 +1406,46 @@ input[type="text"], input[type="number"], select, textarea {
   function _0xRenderAll() {
     const _0xc = _0xD.getElementById("previewContainer");
     const _0xinf = _0xGetCommon(), _0xtn = _0xGetTuner(), _0xpp = parseInt(_0xD.getElementById("copyCount").value);
+
+    const _0xAllItems = [];
+    _0xST.forEach(_0xs => {
+      _0xCOURSES.forEach(_0xcrs => {
+        _0xAllItems.push({ student: _0xs, course: _0xcrs });
+      });
+    });
+
     let outHTML = "";
-    for (let _0xi = 0; _0xi < _0xST.length; _0xi += _0xpp) {
-      const _0xch = _0xST.slice(_0xi, _0xi + _0xpp);
-      const _0xil = (_0xi + _0xpp >= _0xST.length);
+    let totalPages = 0;
+    for (let _0xi = 0; _0xi < _0xAllItems.length; _0xi += _0xpp) {
+      totalPages++;
+      const _0xch = _0xAllItems.slice(_0xi, _0xi + _0xpp);
+      const _0xil = (_0xi + _0xpp >= _0xAllItems.length);
       let _0xph = `<div class="page-scale-wrapper"><div class="a4-page grid-${_0xpp}">`;
-      _0xch.forEach(_0xs => { _0xph += _0xBuildCover(_0xinf, _0xs, _0xtn); });
+      _0xch.forEach(_0xitem => { _0xph += _0xBuildCover(_0xinf, _0xitem, _0xtn); });
       if (_0xil) _0xph += `<div class="pdf-footer-credit"><span>Made by</span><span class="heart">&#10084;&#65039;</span><span>Mohammad Asif</span></div>`;
       _0xph += `</div></div>`;
       outHTML += _0xph;
     }
     _0xc.innerHTML = outHTML;
+
+    const countEl = _0xD.getElementById("pageCountText");
+    if (countEl) {
+      countEl.textContent = `Total Covers: ${_0xAllItems.length} (${_0xST.length} Student${_0xST.length > 1 ? "s" : ""} × ${_0xCOURSES.length} Course${_0xCOURSES.length > 1 ? "s" : ""}) • ${totalPages} A4 Page${totalPages > 1 ? "s" : ""}`;
+    }
     _0xScale();
   }
 
   _0xW.printPDF = function() {
-    const _0xtv = _0xD.getElementById("courseTitle").value.trim() || "Practical";
+    const firstCrs = _0xCOURSES[0] || { courseNo: "", courseTitle: "" };
+    const _0xtv = (firstCrs.courseNo || firstCrs.courseTitle || "Practical").trim();
     const _0xprevTitle = _0xD.title;
-    _0xD.title = _0xtv + " cover page - BAU Cover Page Generator";
+    _0xD.title = (_0xCOURSES.length > 1 ? `${_0xtv}_Courses(${_0xCOURSES.length})` : _0xtv) + " cover page - BAU Cover Page Generator";
     _0xW.print();
     setTimeout(() => { _0xD.title = _0xprevTitle; }, 500);
   };
 
-  ["courseNo", "courseTitle", "group", "section", "session", "degree", "period"].forEach(_0xi => {
+  ["group", "section", "session", "degree", "period"].forEach(_0xi => {
     _0xD.getElementById(_0xi).addEventListener("input", () => {
-      if (_0xi === "courseNo") {
-        _0xHandleCourseCodeLogic();
-      }
       if (_0xi === "session") {
         _0xSessionManuallyEdited = true;
         const hintEl = _0xD.getElementById("sessionHint");
@@ -1245,6 +1467,7 @@ input[type="text"], input[type="number"], select, textarea {
   _0xD.getElementById("showNameToggle").addEventListener("change", _0xRenderAll);
   _0xW.addEventListener("resize", _0xScale);
 
+  _0xRenderCourseCards();
   _0xRenderInputs();
   _0xRenderAll();
 })(window, document);
